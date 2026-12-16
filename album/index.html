@@ -295,6 +295,9 @@ function begin(t,n){
  if(emotional&&!reduced.matches){$('stage').classList.add('changing');waiting=setTimeout(open,480)}else open()
 }
 function move(d){index=(index+d+order.length)%order.length;draw()}
+function jokeLines(text){
+ return text.replace(/[ \t]+(?=[-–—][ \t]+)/g,'\n').replace(/^([-–—])[ \t]+/gm,'$1\u00a0');
+}
 async function draw(){
  clean();const ticket=serial,r=order[index],m=$('media'),photo=r.type==='photo';
  if(order===paths[route])cursor[route]=(index+1)%order.length;
@@ -302,7 +305,7 @@ async function draw(){
  $('jokeTitle').hidden=!joke;
  $('info').hidden=joke;
  $('title').textContent=joke?'':nickname();
- if(r.text){const a=document.createElement('article');a.textContent=r.text;m.append(a);return}
+ if(r.text){const a=document.createElement('article');a.textContent=jokeLines(r.text);m.append(a);return}
  const fail=()=>{if(ticket!==serial)return;const b=document.createElement('button');b.textContent='Reintentar';b.onclick=draw;m.replaceChildren(b)};
  try{
  const data=await read(key,r.name);if(ticket!==serial)return;
