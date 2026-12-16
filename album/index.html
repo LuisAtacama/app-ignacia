@@ -1,8 +1,241 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><title>pAAPi</title>
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0;url=https://app-ignacia-9xyxr5zmzgghuj9jxvjw3x.streamlit.app/#inicio">
-<style>body{background:#000;display:grid;place-items:center;min-height:90vh;font:20px system-ui}a{color:white}</style>
-</head><body><a href="https://app-ignacia-9xyxr5zmzgghuj9jxvjw3x.streamlit.app/" target="_top">Entrar a pAAPi</a></body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>pAAPi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#31333f;background:white;font:16px/1.5 "Source Sans Pro",system-ui,sans-serif}
+[hidden]{display:none!important}main{max-width:736px;margin:auto;padding:clamp(44px,10vw,92px) 20px}
+#cover{position:fixed;inset:0;height:100%;border:0;background:black;border-radius:0;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center}
+#cover .motion{height:100%;width:100%;object-fit:cover}#cover .brand{position:absolute;top:15%;width:75%;max-width:480px;animation:aparecer 2.5s ease-out}
+@keyframes aparecer{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.18;margin:0 0 22px;letter-spacing:-.025em}
+label{display:block;font-size:14px;margin-bottom:6px}
+button,input,a{display:block;font:inherit;width:100%;padding:8px 12px;border-radius:8px}
+button{cursor:pointer;border:1px solid #d4d5d9;background:white;color:#31333f}button:hover{border-color:#ff4b4b}
+input{background:#f0f2f6;color:#31333f;border:1px solid transparent;margin-bottom:16px}input:focus{outline:1px solid #ff4b4b}
+#message{background:#25D366;color:white;padding:15px;border-radius:10px;text-decoration:none;text-align:center;font-weight:bold;margin:16px 0 30px}
+#media img,#media video{display:block;width:100%;height:auto}#error{color:#a11924}
+#joke{background:#e8f3ff;color:#00478a;padding:16px;border-radius:8px;white-space:pre-line}
+hr{margin:24px 0 12px;border:0;border-top:1px solid #ddd}#close{border:none;width:auto;padding-left:0;font-size:14px}
+:root{--accent:#9b354a;--ink:#30272d;--muted:#71646c}
+body{color:var(--ink);-webkit-font-smoothing:antialiased}
+main{max-width:700px;padding:clamp(24px,5vh,48px) clamp(16px,4vw,28px) 24px;padding-top:max(env(safe-area-inset-top),clamp(24px,5vh,48px))}
+button,a{min-height:46px;-webkit-tap-highlight-color:transparent;transition:background-color .16s,border-color .16s,transform .18s}
+button:not(#cover):active,a:active{transform:scale(.975)}
+button:focus-visible,a:focus-visible,#media img:focus-visible,input:focus-visible{outline:3px solid #be4862;outline-offset:3px}
+h1{font-size:clamp(1.52rem,5.7vw,2.25rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
+#login{max-width:390px;margin:17vh auto 0}#login label{font-size:1.12rem;font-weight:640;margin-bottom:12px}
+#login input{padding:14px;background:#f7f4f4;border-radius:12px}
+#login button{background:#33282d;color:white;font-weight:650;border:none;border-radius:12px}
+#media{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#1b1718;min-height:240px;height:min(54svh,520px);border-radius:17px;touch-action:pan-y pinch-zoom}
+#media::before{content:'';position:absolute;inset:-36px;background:var(--fog,none) center/cover;filter:blur(25px);opacity:.6;z-index:-1}
+#media img,#media video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+#media img{cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+#media video{background:#101011}
+#media>img,#media>video{animation:reveal .26s cubic-bezier(.2,.7,.25,1)}
+@keyframes reveal{from{opacity:.4;transform:translateX(var(--from,0))}to{opacity:1;transform:translateX(0)}}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.nav button,#laugh{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #e9dfe1;border-radius:12px;font-weight:550;color:var(--ink)}
+.nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.nav button:hover,#laugh:hover{border-color:#c68b97;background:#fff5f6}
+.nav button:disabled{opacity:.62}
+#message{margin:14px 0 12px;background:#25d366;color:#10351b;display:flex;align-items:center;justify-content:center;border-radius:12px;min-height:50px;padding:12px 5px;letter-spacing:.015em}
+#message,#laugh,.nav button{font-size:clamp(.92rem,3.7vw,1rem)}
+#close{color:var(--muted);margin:auto;padding:6px 14px}
+hr{margin:18px 0 0;border-color:#f1ebec}
+#light{position:fixed;inset:0;z-index:5;overflow:hidden;background:#100f10;touch-action:none;display:grid;place-items:center;isolation:isolate}
+#light::before{content:'';position:absolute;inset:-50px;filter:blur(28px);background:var(--fog,none) center/cover;opacity:.3;z-index:-1}
+#fullPhoto{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;cursor:zoom-out;user-select:none;-webkit-user-drag:none}
+#light button{background:rgba(18,14,17,.62);color:#fff;border:1px solid #ffffff4a;border-radius:50%;position:absolute;min-height:44px;width:44px;height:44px;display:grid;place-items:center;font-size:1.6rem;line-height:1;padding:0;top:max(16px,env(safe-area-inset-top));right:16px}
+#light button:focus-visible{outline-color:#fff}
+@keyframes openPhoto{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+#light:not([hidden]) #fullPhoto{animation:openPhoto .26s ease-out}
+#notice{color:white;text-align:center;padding:10px}
+.sr{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+@media(max-height:520px) and (orientation:landscape){main{padding-top:18px}#media{height:69svh;min-height:150px}#login{margin:8vh auto 0}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+#cover{z-index:4}
+#scroll{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#media[aria-busy=true]::after{content:"Cargando…";position:absolute;background:#161216cf;color:white;border-radius:12px;padding:6px 12px}
+</style><script>
+if(parent===window)location.replace('https://app-ignacia-9xyxr5zmzgghuj9jxvjw3x.streamlit.app/#inicio');
+</script></head>
+<body>
+<button id="cover" aria-label="Entrar"><img class="motion" alt="" src="https://i.postimg.cc/Y2R6XNTN/portada-pappi.gif"><img class="brand" alt="pAAPi" src="marca.png"></button>
+<div id="scroll"><main>
+<form id="login" hidden autocomplete="off"><label for="pw">Clave familiar</label><input id="pw" type="password" required autocomplete="off" maxlength="80"><button id="submit">Entrar</button><p id="error" role="status"></p></form>
+<section id="app" hidden><h1 id="hello"></h1><div id="media"></div><nav class="nav" aria-label="Recuerdos">
+<button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Anterior</button>
+<button id="next">Siguiente<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</nav><span class="sr" id="live" role="status"></span><a id="message" target="_blank" rel="noopener noreferrer">📲 HABLAR CON PAPI REAL</a><button id="laugh">🤡 ¡Papi, cuéntame un chiste!</button><p hidden id="joke"></p><hr><button id="close">Cerrar sesión</button></section>
+</main></div><div id="light" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden><img alt="Recuerdo familiar ampliado" id="fullPhoto"><button id="dismiss" aria-label="Cerrar foto">×</button></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const utf=s=>new TextEncoder().encode(s);
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const send=(type,data)=>parent.postMessage({isStreamlitMessage:true,type:'streamlit:'+type,...data},location.origin);
+let publicKey=null,pending=null;
+class AccessError extends Error {}
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='streamlit:render')return;
+ const {publicKey:pub,answer}=e.data.args;
+ publicKey=pub;
+ if(pending&&answer?.id===pending.id){
+  clearTimeout(pending.timer);pending.resolve(answer);pending=null;
+ }
+});
+send('componentReady',{apiVersion:1});
+send('setFrameHeight',{height:window.innerHeight});
+async function decrypt(key,bytes,label){
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:utf(label)},key,bytes.slice(12));
+}
+async function makeKey(word){
+ if(!publicKey)throw new AccessError('Conectando con pAAPi… Vuelve a intentarlo.');
+ const password=utf(word.trim());
+ if(!password.length||password.length>150)throw new AccessError('Vuelve a escribir la clave familiar.');
+ const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+ const temp=crypto.getRandomValues(new Uint8Array(32));
+ const server=await crypto.subtle.importKey('spki',decode(publicKey),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const request=await crypto.subtle.encrypt({name:'RSA-OAEP'},server,new Uint8Array([...temp,...password]));
+ const cipher=btoa(String.fromCharCode(...new Uint8Array(request)));
+ const reply=await new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{pending=null;reject(new AccessError('Se perdió la conexión. Recarga la página.'))},20000);
+  pending={id,timer,resolve};
+  send('setComponentValue',{value:{id,cipher},dataType:'json'});
+ });
+ if(reply.error)throw new AccessError(reply.error);
+ return aes(await decrypt(await aes(temp),decode(reply.box),id));
+}
+let downloading;
+async function read(key,name){
+ const index=name==='recuerdos';
+ if(!index&&!/^[a-f0-9]{16}\.bin$/.test(name))throw new Error();
+ const controller=downloading=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),60000);
+ try{
+  const response=await fetch(index?'./memoria.bin':'./'+name,{signal:controller.signal,cache:index?'no-cache':'default'});
+  if(!response.ok)throw new Error();
+  return await decrypt(key,new Uint8Array(await response.arrayBuffer()),index?'pAAPi-azar-v1':name);
+ }finally{clearTimeout(timeout);if(downloading===controller)downloading=null}
+}
+let current=null,url=null,revision=0,start=null,ignoreUntil=0;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const chosen=(items)=>items[Math.floor(Math.random()*items.length)];
+function shuffle(book){
+ const entries=[...book.photos.map(i=>({name:i.name,photo:true})),...book.videos.map(i=>({name:i.name,photo:false}))];
+ for(let i=entries.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[entries[i],entries[j]]=[entries[j],entries[i]]
+ }
+ return entries;
+}
+function prepareMotion(){
+ const gif=$('cover').querySelector('.motion');
+ if(motion.matches){gif.hidden=true;return}
+ gif.hidden=false;
+}
+motion.addEventListener?.('change',prepareMotion);prepareMotion();
+function dismiss(){
+ if($('light').hidden)return;
+ $('light').hidden=true;$('fullPhoto').removeAttribute('src');
+ $('light').style.removeProperty('--fog');$('scroll').style.overflow='';
+ $('media').querySelector('img')?.focus({preventScroll:true});
+}
+function expand(){
+ if(!url||performance.now()<ignoreUntil)return;
+ $('fullPhoto').src=url;$('light').style.setProperty('--fog','url("'+url+'")');
+ $('light').hidden=false;$('scroll').style.overflow='hidden';
+ $('dismiss').focus({preventScroll:true});
+}
+function clearMedia(){
+ dismiss();
+ const vid=$('media').querySelector('video');
+ if(vid){vid.pause();vid.removeAttribute('src');vid.load()}
+ $('media').replaceChildren();$('media').style.removeProperty('--fog');
+ if(url)URL.revokeObjectURL(url);url=null;
+}
+function lockButtons(on){$('media').setAttribute('aria-busy',String(on));$('prev').disabled=on;$('next').disabled=on}
+async function move(step,skip=0){
+ if(!current||$('next').disabled)return;
+ $('media').querySelector('video')?.pause();
+ const turn=++revision,session=current,items=session.items,count=items.length;
+ lockButtons(true);
+ if(step)session.index=(session.index+step+count)%count;
+ const direction=step||1;
+ for(let n=skip;n<Math.min(count,3);n++){
+  const item=items[session.index];
+  try{
+   const raw=await read(session.key,item.name);
+   if(turn!==revision)return;
+   clearMedia();
+   const m=document.createElement(item.photo?'img':'video');
+   url=URL.createObjectURL(new Blob([raw],{type:item.photo?'image/jpeg':'video/mp4'}));
+   if(item.photo){
+    m.alt='Recuerdo familiar';m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Ampliar foto');
+    m.onclick=expand;m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();expand()}};
+    $('media').style.setProperty('--fog','url("'+url+'")');
+   }else{
+    m.setAttribute('aria-label','Video familiar');m.controls=true;m.playsInline=true;m.preload='metadata';
+   }
+   m.onerror=()=>{if(turn===revision)move(direction,n+1)};
+   $('media').style.setProperty('--from',step===0?'0':(step>0?'12px':'-12px'));
+   m.src=url;$('media').replaceChildren(m);$('live').textContent=(item.photo?'Foto':'Video')+' · '+(session.index+1)+' de '+count;
+   lockButtons(false);return;
+  }catch(e){
+   if(turn!==revision)return;
+   session.index=(session.index+direction+count)%count
+  }
+ }
+ if(turn===revision){
+  clearMedia();const message=document.createElement('span');message.id='notice';message.textContent='No se pudo cargar. Revisa tu conexión y pulsa Siguiente.';$('media').append(message);lockButtons(false)
+ }
+}
+$('cover').onclick=()=>{$('cover').hidden=true;$('login').hidden=false;$('pw').focus()};
+$('login').onsubmit=async e=>{
+ e.preventDefault();if($('submit').disabled)return;
+ if(!window.crypto?.subtle){$('error').textContent='Abre pAAPi en Chrome o Safari.';return}
+ $('submit').disabled=true;$('error').textContent='Abriendo…';
+ try{
+  const attempt=makeKey($('pw').value);$('pw').value='';const key=await attempt;
+  const book=JSON.parse(new TextDecoder().decode(await read(key,'recuerdos')));
+  current={key,index:0,items:shuffle(book),jokes:book.jokes};
+  $('hello').textContent='❤️ ¡Hola, señora '+chosen(book.names)+'!';
+  $('message').href=book.contact;
+  await move(0);
+  $('login').hidden=true;$('app').hidden=false;$('error').textContent='';$('scroll').scrollTo(0,0);
+ }catch(err){current=null;$('error').textContent=err instanceof AccessError?err.message:'No se pudo abrir el álbum. Revisa la conexión y vuelve a intentarlo.'}
+ finally{$('submit').disabled=false}
+};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('dismiss').onclick=dismiss;$('fullPhoto').onclick=dismiss;
+$('light').onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();$('dismiss').focus()}};
+document.addEventListener('keydown',e=>{
+ if(!current||e.target.tagName==='VIDEO'||e.target.tagName==='INPUT')return;
+ if(!$('light').hidden){if(e.key==='Escape')dismiss();return}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+});
+for(const surface of [$('media'),$('light')]){
+ surface.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  start=e.touches.length===1?{x:t.clientX,y:t.clientY,time:performance.now()}:null;
+  if(e.target.tagName==='VIDEO'&&t.clientY>e.target.getBoundingClientRect().bottom-72)start=null
+ },{passive:true});
+ surface.addEventListener('touchcancel',()=>{start=null});
+ surface.addEventListener('touchmove',e=>{if(e.touches.length!==1)start=null},{passive:true});
+ surface.addEventListener('touchend',e=>{
+  const s=start;start=null;
+  if(!s||e.touches.length||performance.now()-s.time>900)return;
+  const x=e.changedTouches[0].clientX-s.x,y=e.changedTouches[0].clientY-s.y;
+  if(surface===$('light')){
+   if(y>65&&y>Math.abs(x)*1.25){e.preventDefault();dismiss()}
+  }else if(Math.abs(x)>48&&Math.abs(x)>Math.abs(y)*1.4){
+   e.preventDefault();ignoreUntil=performance.now()+400;move(x<0?1:-1)
+  }
+ },{passive:false})
+}
+$('laugh').onclick=()=>{if(current){$('joke').textContent=chosen(current.jokes);$('joke').hidden=false;$('joke').scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'})}};
+$('close').onclick=()=>{
+ ++revision;downloading?.abort();lockButtons(false);current=null;clearMedia();$('message').removeAttribute('href');$('hello').textContent='';$('joke').textContent='';$('joke').hidden=true;$('live').textContent='';
+ $('app').hidden=true;$('cover').hidden=false;$('scroll').scrollTo(0,0)
+};
+
+</script></body></html>
