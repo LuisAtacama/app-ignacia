@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>pAAPi · Osi · V10</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>pAAPi · Osi · V11</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src blob: data:; img-src 'self' data: blob:; connect-src 'self'; script-src 'unsafe-inline';style-src 'unsafe-inline';form-action 'none';base-uri 'none'">
 <style>:root{color-scheme:dark;--ink:#fff6e9;--sub:#d2bfd1;--line:#fff2;--highlight:#ffdba4;--tint:#6e4054;font:16px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
@@ -32,9 +32,9 @@ dialog::backdrop{background:#180f2044;backdrop-filter:blur(3px)}
 #media{display:grid;place-items:center;position:relative;min-height:190px;flex:1;overflow:hidden;touch-action:pan-y pinch-zoom}
 #media img,#media video,#media:before{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:enter .32s}
 #media img{cursor:zoom-in}#media:before{content:'';background:var(--fog) center/cover;filter:blur(23px) brightness(.49);transform:scale(1.18)}
-#media video{background:black}#media article{font:500 clamp(21px,6.2vw,32px)/1.36 Georgia,serif;white-space:pre-line;text-wrap:balance;padding:22px;overflow:auto;max-height:100%;position:absolute;animation:enter .3s}
-#info{padding:18px 16px 6px}
-#controls{padding:12px 18px 20px}
+#media video{background:black}#media article{font-family:inherit;font-weight:500;font-size:clamp(21px,6.2vw,32px);line-height:1.36;letter-spacing:-.025em;white-space:pre-line;text-wrap:balance;padding:22px;overflow:auto;max-height:100%;position:absolute;animation:enter .3s}
+#info{min-width:0}
+#controls{justify-content:center;padding:14px 18px 18px}
 #full{width:100%;height:100dvh;max-height:none;max-width:none;inset:0;margin:0;padding:0;background:black;border-radius:0;touch-action:pinch-zoom}#large{width:100%;height:100%;object-fit:contain}#exit{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));background:#251c30b5;color:white}
 @keyframes reveal{from{opacity:0;transform:scale(.9)}}@keyframes enter{from{opacity:.12;transform:translateY(6px)}}@keyframes up{from{transform:translateY(100%)}}@keyframes breathe{to{transform:scale(1.008,1.018)}}@keyframes blink{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}}@keyframes glimmer{to{opacity:.66}}
 #stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--mood,transparent);mix-blend-mode:soft-light;transition:background .65s}
@@ -75,8 +75,7 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 #choose [data-route]{padding:0;letter-spacing:-.35px}
 #viewer{background:radial-gradient(ellipse at 50% 28%,var(--tint),#131016 78%)}
 #info h2,#jokeTitle{font-size:22px;text-wrap:balance;overflow-wrap:anywhere}
-#viewer header{justify-content:center;flex-direction:column;gap:14px;flex:none}
-#viewer header:has(#jokeTitle:not([hidden])){padding-top:16px;padding-bottom:4px}
+#viewer header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;flex:none;padding:14px clamp(10px,4vw,18px)}
 #controls{flex:none}
 #viewer,#shelf,#home{animation:enter .36s ease-out}
 @media(max-height:660px){#choose [data-route]{min-height:51px}}
@@ -132,8 +131,14 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 #cover #login{z-index:5}
 #cover:has(#start[inert]) #stage{filter:brightness(.62) blur(5px)}
 #start span{bottom:max(2.6%,calc(env(safe-area-inset-bottom) + 5px));min-height:48px}
-#scene:not(.loaded){background:#201720}</style></head><body><main>
-<section id="cover"><button id="start" aria-label="Entrar a pAAPi"><img class="logo" alt="pAAPi" src="marca.png"><span>Entrar a mi pieza <i data-icon="next"></i></span></button>
+#scene:not(.loaded){background:#201720}
+#cover .hot{display:none}
+#start span{min-width:136px;justify-content:center}
+#viewer header button,#controls .home{width:44px;height:44px;padding:0;border-radius:50%}
+#viewer header h2{line-height:1.16}
+#media article{overflow-wrap:anywhere}
+</style></head><body><main>
+<section id="cover"><button id="start" aria-label="Entrar a pAAPi"><img class="logo" alt="pAAPi" src="marca.png"><span>Entrar</span></button>
 <form id="login" hidden><div class="row"><h2>Clave familiar</h2><button type="button" id="cancel" aria-label="Volver" data-icon="x"></button></div><input id="pw" type="password" autocomplete="off" maxlength="80" placeholder="Escribe tu clave" aria-label="Clave familiar" required><button class="primary" id="submit">Entrar</button><div role="status" id="error"></div></form></section>
 <section id="home" hidden>
 
@@ -147,9 +152,14 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 
 </div>
 </section>
-<section id="viewer" hidden><header><button class="home" data-icon="home" aria-label="Habitación"></button><h2 id="jokeTitle" hidden>Chistes de Papi</h2></header>
-<div id="media"></div><div id="info" aria-live="polite"><h2 id="title"></h2></div>
-<nav id="controls"><button id="prev" data-icon="back" aria-label="Anterior"></button><button id="next" data-icon="next" aria-label="Siguiente"></button></nav>
+<section id="viewer" hidden><header>
+<button id="prev" data-icon="back" aria-label="Anterior"></button>
+<div id="info" aria-live="polite"><h2 id="title"></h2></div>
+<h2 id="jokeTitle" hidden>Chistes de Papi</h2>
+<button id="next" data-icon="next" aria-label="Siguiente"></button>
+</header>
+<div id="media"></div>
+<nav id="controls" aria-label="Volver a la habitación"><button class="home" data-icon="home" aria-label="Habitación"></button></nav>
 </section>
 <dialog id="choose" aria-labelledby="question"><div class="handle"></div><div class="row"><h2 id="question">¿Qué necesitas hoy?</h2><button id="dismiss" data-icon="x" aria-label="Cerrar"></button></div>
 <button data-route="jokes"><i data-icon="smile"></i>Quiero reírme</button>
