@@ -68,7 +68,7 @@ def cambiar(i):
 if not state.get("entrado"):
     logo = base64.b64encode((MEDIA / "marca.png").read_bytes()).decode()
     # El toque en cualquier punto de la portada abre el acceso familiar.
-    st.markdown("""
+    st.html("""
 <style>
         .stApp { background-color: black; }
         .portada-contenedor {
@@ -96,7 +96,7 @@ if not state.get("entrado"):
         <img src="data:image/png;base64,LOGO_LOCAL" class="logo-pappi" alt="pAAPi">
         <img src="https://i.postimg.cc/Y2R6XNTN/portada-pappi.gif" class="video-gif" alt="" referrerpolicy="no-referrer">
     </div>
-    """.replace("LOGO_LOCAL", logo), unsafe_allow_html=True)
+    """.replace("LOGO_LOCAL", logo))
     if st.button("ENTRAR", key="entrar_total"):
         state.entrado = True
         st.rerun()
