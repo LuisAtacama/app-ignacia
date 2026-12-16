@@ -51,12 +51,18 @@ def abrir(palabra):
     state.clave = clave
     state.libro = libro
     state.saludo_nombre = 'señora ' + random.choice(libro['names'])
-    state.recuerdo = None
+    state.pop("orden", None)
+    state.pop("recuerdo", None)
     return None
 
 def cerrar():
     for k in list(state):
         del state[k]
+
+def mover(paso):
+    state.paso = paso
+    state.posicion = (state.posicion + paso) % len(state.orden)
+
 
 if "libro" in state and not state.get("acceso_actual"):
     cerrar()
@@ -101,6 +107,10 @@ if not state.get("entrado"):
 st.markdown("""<style>
 .stApp {background-color:white;color:#31333f}
 .stApp h1,.stApp label p,.stApp summary p {color:#31333f}
+.st-key-navegacion [data-testid="stHorizontalBlock"] {flex-wrap:nowrap; gap:.65rem}
+.st-key-navegacion [data-testid="stColumn"] {min-width:0!important;flex:1 1 0!important}
+.st-key-navegacion button {min-height:44px;transition:background-color .15s}
+.st-key-navegacion button:active {background-color:#fff0f0}
 </style>""", unsafe_allow_html=True)
 if "libro" not in state:
     with st.form("entrada", clear_on_submit=True, border=False):
@@ -116,13 +126,18 @@ if "libro" not in state:
 libro = state.libro
 st.title(f"❤️ ¡Hola, {state.saludo_nombre}!")
 
-# Un recuerdo al azar en cada entrada. Pedir un chiste conserva el actual.
-recuerdos = [(item["name"], tipo) for tipo in ("photos", "videos") for item in libro[tipo]]
-if state.get("recuerdo") not in recuerdos:
-    state.recuerdo = random.choice(recuerdos)
-otros = [r for r in recuerdos if r != state.recuerdo]
-random.shuffle(otros)
-for nombre, tipo in [state.recuerdo] + otros:
+# Se baraja una sola vez por sesión. La vuelta recorre los mismos recuerdos.
+if "orden" not in state:
+    orden = [(item["name"], tipo) for tipo in ("photos", "videos") for item in libro[tipo]]
+    random.shuffle(orden)
+    state.orden = orden
+    previo = state.get("recuerdo")
+    state.posicion = orden.index(previo) if previo in orden else 0
+    state.paso = 1
+
+for intento in range(len(state.orden)):
+    pos = (state.posicion + intento * state.paso) % len(state.orden)
+    nombre, tipo = state.orden[pos]
     try:
         if not re.fullmatch(r"[a-f0-9]{16}[.]bin", nombre):
             continue
@@ -130,12 +145,18 @@ for nombre, tipo in [state.recuerdo] + otros:
         raw = AESGCM(state.clave).decrypt(blob[:12], blob[12:], nombre.encode())
     except (OSError, InvalidTag, ValueError):
         continue
+    state.posicion = pos
     state.recuerdo = (nombre, tipo)
     contenido = base64.b64encode(raw).decode("ascii")
     if tipo == "photos":
         st.html(f'<img alt="Recuerdo familiar" style="display:block;width:100%;height:auto" src="data:image/jpeg;base64,{contenido}">')
     else:
         st.html(f'<video controls playsinline preload="metadata" style="display:block;width:100%;height:auto" src="data:video/mp4;base64,{contenido}"></video>')
+    if len(state.orden) > 1:
+        with st.container(key="navegacion"):
+            izq, der = st.columns(2, gap="small")
+            izq.button("← Anterior", on_click=mover, args=(-1,), width="stretch")
+            der.button("Siguiente →", on_click=mover, args=(1,), width="stretch")
     break
 else:
     st.warning("No se pudo cargar un recuerdo. Vuelve a intentarlo en unos instantes.")
