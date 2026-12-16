@@ -137,6 +137,11 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 #viewer header button,#controls .home{width:44px;height:44px;padding:0;border-radius:50%}
 #viewer header h2{line-height:1.16}
 #media article{overflow-wrap:anywhere}
+@media(max-width:640px){
+#start span{bottom:max(64px,calc(env(safe-area-inset-bottom) + 42px))}
+#controls{padding-bottom:60px}
+#choose{padding-bottom:62px}
+}
 </style></head><body><main>
 <section id="cover"><button id="start" aria-label="Entrar a pAAPi"><img class="logo" alt="pAAPi" src="marca.png"><span>Entrar</span></button>
 <form id="login" hidden><div class="row"><h2>Clave familiar</h2><button type="button" id="cancel" aria-label="Volver" data-icon="x"></button></div><input id="pw" type="password" autocomplete="off" maxlength="80" placeholder="Escribe tu clave" aria-label="Clave familiar" required><button class="primary" id="submit">Entrar</button><div role="status" id="error"></div></form></section>
