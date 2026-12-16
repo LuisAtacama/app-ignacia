@@ -62,7 +62,7 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 .hot>i{width:34px;height:34px;border-radius:50%;transition:transform .32s,background .32s}
 .hot:hover>i,.hot:focus-visible>i{transform:scale(1.12);background:#211a28bb}
 .hot svg{width:18px!important;height:18px!important}
-#win{left:2%;top:17%;width:31%;height:21%}#tv{right:0;top:1%;width:14%;height:13%}#frames{left:56%;top:15%;width:40%;height:16%}
+#tv{right:0;top:1%;width:14%;height:13%}
 #lamp{left:72%;width:22%;top:36%;height:17%}#box{left:0;width:24%;top:58%;height:15%}
 #scene:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 24% 18% at 80% 42%,#ffbd5538,transparent);animation:glimmer 2.6s ease-in-out infinite alternate}
 #scene:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 41%,#080f2ad9,transparent 48%),#0b1c4a44;opacity:0;transition:opacity .65s}
@@ -90,12 +90,14 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 .dark #scene:before{display:none}
 #stage:after{z-index:1}
 .hot{z-index:2;touch-action:manipulation}
+#frames{left:calc(76% - 16px);top:calc(23% - 16px);width:32px;height:32px;min-width:0;min-height:0;clip-path:circle(50%);border-radius:50%}
+#frames>i{pointer-events:none}
 .hot>i{width:32px;height:32px;background:#21172b48;box-shadow:0 2px 8px #150f2126,inset 0 1px 2px #fffa}
 #box{left:0;top:55.8%;height:14%;align-items:flex-start}
-#frames{top:13%;height:20%}
+
 #tv{top:max(1%,env(safe-area-inset-top));height:12%}
 #lamp{top:37%;height:16%;align-items:flex-end;padding-bottom:4%}
-#win{top:16%;left:2%}
+
 .settings{border-top:1px solid #2b213521;display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:9px}
 .settings button{background:#3723390b;font-size:13px;font-weight:510;padding:0 13px}
 .settings svg{width:16px!important;height:16px!important}
@@ -103,27 +105,27 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 #stage.awake #scene{transform:scale(1.13) translateY(-5%)}
 @media(prefers-reduced-motion:reduce){#stage.awake #scene{transform:none}}
 
-#teddy{left:24%;width:48%;top:31%;height:39%}
+
 #wa{left:63%;width:35%;top:70%;height:16%;padding:0}
 #wa>i{position:absolute;top:3%;right:9%}
 #wa>i svg{stroke:white;fill:none;stroke-width:1.8}
-#tv,#win,#teddy{background:transparent}
+#tv{background:transparent}
 #tv{top:2%;right:0;width:13%;height:14%}
-#win{left:1%;top:7%;width:30%;height:29%}
-#win:focus-visible,#tv:focus-visible,#teddy:focus-visible{outline:2px solid #fffd;outline-offset:-4px}
+
+#tv:focus-visible{outline:2px solid #fffd;outline-offset:-4px}
 
 #motion{object-fit:fill}
 #start:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,#090a2166,transparent 34%,transparent 65%,#1708187a);pointer-events:none}
 #start .logo,#start span{z-index:1}
 #start .logo{top:12%;width:48%}
 #start span{bottom:9%}
-#teddy{left:24%;top:29%;width:48%;height:37%}
+
 #wa{left:69%;top:58.5%;width:31%;height:16%}
 #wa>i{right:12%;top:5%}
 #box{top:55%;height:15%}
 #lamp{height:15%}
 
-#teddy{left:29%;top:36%;width:39%;height:30%}
+
 
 #cover #stage{pointer-events:none}
 #cover #start{background:transparent;z-index:4;position:absolute;inset:0;transform:none}
@@ -149,11 +151,9 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 
 <div id="stage"><div id="scene"><canvas aria-hidden="true" id="world" width="941" height="1672"></canvas></div>
 <a class="hot" id="wa" target="_blank" rel="noopener noreferrer" aria-label="Hablar con Papi por WhatsApp" title="Hablar con Papi por WhatsApp"><i data-icon="phone"></i></a><button class="hot" id="tv" aria-label="Televisor, ver videos"></button>
-<button class="hot" id="win" aria-label="Ventana, ver una sorpresa"></button>
 <button class="hot" id="frames" aria-label="Cuadros, ver fotos"><i data-icon="photo"></i></button>
 <button class="hot" id="lamp" aria-label="Encender o apagar la lámpara" aria-pressed="true"><i data-icon="bulb"></i></button>
 <button class="hot" id="box" aria-label="Caja, abrir un chiste"><i data-icon="smile"></i></button>
-<button class="hot" id="teddy" aria-haspopup="dialog" aria-controls="choose" aria-label="Osi, ¿qué necesitas hoy?"></button>
 
 </div>
 </section>
@@ -166,9 +166,9 @@ main{width:var(--w);box-shadow:0 0 90px #0004;background:#161419}
 <div id="media"></div>
 <nav id="controls" aria-label="Volver a la habitación"><button class="home" data-icon="home" aria-label="Habitación"></button></nav>
 </section>
-<dialog id="choose" aria-labelledby="question"><div class="handle"></div><div class="row"><h2 id="question">¿Qué necesitas hoy?</h2><button id="dismiss" data-icon="x" aria-label="Cerrar"></button></div>
-<button data-route="jokes"><i data-icon="smile"></i>Quiero reírme</button>
-<button data-route="photos"><i data-icon="photo"></i>Quiero un recuerdo</button>
+<dialog id="choose" aria-labelledby="question"><div class="handle"></div><div class="row"><h2 id="question">Ajustes</h2><button id="dismiss" data-icon="x" aria-label="Cerrar"></button></div>
+
+
 
 
 <div class="settings"><button id="pause" aria-pressed="false">Pausar animación</button><button id="lock"><i data-icon="lock"></i>Bloquear</button></div></dialog>
@@ -274,25 +274,25 @@ $('login').onsubmit=async e=>{
  }catch(err){if(ticket===auth)$('error').textContent=err instanceof AccessError?err.message:'No se pudo abrir el álbum. Vuelve a intentarlo.'}
  finally{$('submit').disabled=false;$('submit').textContent='Entrar'}
 };
-function ask(){
- if(!book)return;home();$('stage').classList.add('awake');waiting=setTimeout(()=>{if(view==='home'&&book&&!$('choose').open)$('choose').showModal()},reduced.matches?0:350)
-}
-$('teddy').onclick=ask;
 $('dismiss').onclick=()=>$('choose').close();$('choose').onclose=()=>$('stage').classList.remove('awake');
 $('lamp').onclick=()=>{$('lamp').setAttribute('aria-pressed',!$('stage').classList.toggle('dark'));runScene()};
-$('win').onclick=()=>begin('all');$('box').onclick=()=>begin('jokes');
+$('box').onclick=()=>begin('jokes');
 $('tv').onclick=()=>begin('videos');
 $('frames').onclick=()=>begin('photos');
 all('.home').forEach(b=>b.onclick=home);
-all('[data-route]').forEach(b=>b.onclick=()=>begin(b.dataset.route));
+// Keep pause and lock available from the viewer, outside the room.
+const house=document.querySelector('#viewer .home');
+let holdHome;
+house.addEventListener('pointerdown',()=>{holdHome=setTimeout(()=>{if(view==='viewer')$('choose').showModal()},700)});
+for(const event of ['pointerup','pointercancel','pointerleave'])house.addEventListener(event,()=>clearTimeout(holdHome));
+house.addEventListener('click',e=>{if($('choose').open)e.stopImmediatePropagation()},true);
 function begin(t,n){
  clearTimeout(waiting);if(!book)return;
- const emotional=$('choose').open;
- if(emotional)$('choose').close();
+
  $('stage').style.setProperty('--mood',({photos:'#7bafff',all:'#b68af8',hug:'#ff8961',voice:'#69e3d0',jokes:'#ffcf61',videos:'#ffcfdc'})[t]);
  route=t;order=n===undefined?paths[t]:sets[t];index=n??cursor[t];
  $('viewer').style.setProperty('--tint',tones[t]);const open=()=>{if(!book)return;$('stage').classList.remove('changing');screen('viewer');draw()};
- if(emotional&&!reduced.matches){$('stage').classList.add('changing');waiting=setTimeout(open,480)}else open()
+ open()
 }
 function move(d){index=(index+d+order.length)%order.length;draw()}
 function jokeLines(text){
