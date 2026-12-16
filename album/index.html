@@ -121,12 +121,27 @@ async function read(key,name){
 let current=null,url=null,revision=0,start=null,ignoreUntil=0;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const chosen=(items)=>items[Math.floor(Math.random()*items.length)];
-function shuffle(book){
- const entries=[...book.photos.map(i=>({name:i.name,photo:true})),...book.videos.map(i=>({name:i.name,photo:false}))];
+function shuffle(entries){
  for(let i=entries.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));[entries[i],entries[j]]=[entries[j],entries[i]]
  }
  return entries;
+}
+function memories(book){
+ return shuffle([...book.photos.map(i=>({name:i.name,photo:true})),...book.videos.map(i=>({name:i.name,photo:false}))]);
+}
+function nicknamePicker(names){
+ const list=[...new Set(names.map(name=>name.trim()).filter(Boolean))];
+ let remaining=[],last;
+ return ()=>{
+  if(!remaining.length){
+   remaining=shuffle([...list]);
+   // Al empezar otra ronda, evita repetir el último apodo de la anterior.
+   if(remaining.length>1&&remaining[0]===last)remaining.push(remaining.shift());
+  }
+  last=remaining.shift();
+  return last;
+ };
 }
 function prepareMotion(){
  const gif=$('cover').querySelector('.motion');
@@ -179,6 +194,8 @@ async function move(step,skip=0){
    m.onerror=()=>{if(turn===revision)move(direction,n+1)};
    $('media').style.setProperty('--from',step===0?'0':(step>0?'12px':'-12px'));
    m.src=url;$('media').replaceChildren(m);$('live').textContent=(item.photo?'Foto':'Video')+' · '+(session.index+1)+' de '+count;
+   const name=session.nextName();
+   $('hello').textContent=name?'❤️ ¡Hola, señora '+name+'!':'❤️ ¡Hola!';
    lockButtons(false);return;
   }catch(e){
    if(turn!==revision)return;
@@ -197,8 +214,7 @@ $('login').onsubmit=async e=>{
  try{
   const attempt=makeKey($('pw').value);$('pw').value='';const key=await attempt;
   const book=JSON.parse(new TextDecoder().decode(await read(key,'recuerdos')));
-  current={key,index:0,items:shuffle(book),jokes:book.jokes};
-  $('hello').textContent='❤️ ¡Hola, señora '+chosen(book.names)+'!';
+  current={key,index:0,items:memories(book),jokes:book.jokes,nextName:nicknamePicker(book.names)};
   $('message').href=book.contact;
   await move(0);
   $('login').hidden=true;$('app').hidden=false;$('error').textContent='';$('scroll').scrollTo(0,0);
