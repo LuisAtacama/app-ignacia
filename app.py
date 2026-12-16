@@ -47,6 +47,7 @@ def abrir(palabra):
     with control:
         if ahora in fallos:
             fallos.remove(ahora)
+    state.version_indice = hashlib.sha256(indice).digest()
     state.acceso_actual = True
     state.clave = clave
     state.libro = libro
@@ -122,6 +123,23 @@ if "libro" not in state:
             else:
                 st.rerun()
     st.stop()
+
+# Si cambia el catálogo, una sesión abierta deja de ofrecer archivos retirados.
+try:
+    indice_actual = (MEDIA / "memoria.bin").read_bytes()
+except OSError:
+    st.warning("El álbum se está actualizando. Vuelve a intentarlo en unos instantes.")
+    st.stop()
+version = hashlib.sha256(indice_actual).digest()
+if state.get("version_indice") != version:
+    try:
+        state.libro = json.loads(AESGCM(state.clave).decrypt(
+            indice_actual[:12], indice_actual[12:], b"pAAPi-azar-v1"))
+    except (InvalidTag, ValueError):
+        cerrar()
+        st.rerun()
+    state.version_indice = version
+    state.pop("orden", None)
 
 libro = state.libro
 st.title(f"❤️ ¡Hola, {state.saludo_nombre}!")
