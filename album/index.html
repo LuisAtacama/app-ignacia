@@ -117,6 +117,20 @@ async function request(name,signal){
  throw new Error('network')
 }
 async function openBox(k,b,id){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:utf(id)},k,b.slice(12))}
+const invitation=(location.hash.match(/^#familia=([A-Za-z0-9_-]{102})$/)||[])[1]||'';
+async function albumKey(password,b,link){
+ const base=await crypto.subtle.importKey('raw',utf(password),'PBKDF2',false,['deriveKey']);
+ const derive=salt=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ if(!link||password.length===20)return derive(b.slice(0,16));
+ const packet=bytes(link.replace(/-/g,'+').replace(/_/g,'/').padEnd(104,'='));
+ const wrapping=await derive(packet.slice(0,16));
+ const raw=await openBox(wrapping,packet.slice(16),'pAAPi-familia-v1');
+ return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+}
+if(invitation){
+ document.querySelector('label[for="pass"]').textContent='Palabra familiar';
+ $('pass').placeholder='Escribe la palabra familiar';
+}
 $('access').onsubmit=async e=>{
  e.preventDefault();if($('enter').disabled)return;
  if(!window.crypto?.subtle){$('status').textContent='Abre el álbum en una pestaña segura de Chrome o Safari.';return}
@@ -124,14 +138,13 @@ $('access').onsubmit=async e=>{
  try{
   const password=$('pass').value.toUpperCase().replace(/[\s-]/g,'');
   const b=await request('memoria.bin');
-  const base=await crypto.subtle.importKey('raw',utf(password),'PBKDF2',false,['deriveKey']);
-  const candidate=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const candidate=await albumKey(password,b,invitation);
   book=JSON.parse(new TextDecoder().decode(await openBox(candidate,b.slice(16),'pAAPi-v1')));
   key=candidate;$('pass').value='';$('status').textContent='';
   $('entry').hidden=true;$('album').hidden=false;
   $('hello').textContent='¡Hola, señora '+choice(book.names)+'!';
   $('contact').href=book.contact;selectKind('photos');
- }catch(err){$('status').textContent=err.name==='OperationError'?'Revisa la clave familiar y vuelve a intentarlo.':'No pudimos abrir el álbum. Comprueba tu conexión y vuelve a intentarlo.'}
+ }catch(err){$('status').textContent=err.name==='OperationError'?(invitation?'Revisa la palabra familiar y vuelve a intentarlo.':'Usa la clave larga o abre el enlace privado de la familia.'):'No pudimos abrir el álbum. Comprueba tu conexión y vuelve a intentarlo.'}
  finally{$('enter').disabled=false}
 };
 function selectKind(k){
